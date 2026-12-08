@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudo da sua marca</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --perola: #F8F5EF; --branco: #FFFFFF; --azul: #19324B; --mudo: #4A5B6E; --borda: #5A6E83;
+  --ouro: #C5A46D; --ouro-esc: #816536; --celeste: #DCE8F3;
+  --serif: 'Tinos', 'Liberation Serif', Georgia, 'Times New Roman', serif;
+  --sans: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 64px; }
+body { margin: 0; background: var(--perola); color: var(--azul); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+h1, h2 { font-family: var(--serif); font-weight: 400; text-wrap: balance; margin: 0; }
+p { margin: 0; text-wrap: pretty; }
+button, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--ouro-esc); outline-offset: 2px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+.bar { position: sticky; top: 0; z-index: 5; background: var(--perola); border-bottom: 1px solid var(--ouro); }
+.bar .wrap { display: flex; align-items: center; height: 48px; font-size: 15px; font-weight: 700; }
+.track { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; }
+.track i { display: block; height: 100%; width: 0; background: var(--azul); transition: width .3s ease; }
+@media (prefers-reduced-motion: reduce) { .track i { transition: none; } }
+
+.intro { padding: 40px 0 36px; }
+.intro svg { width: 104px; height: auto; display: block; margin-bottom: 30px; }
+.intro h1 { font-size: clamp(38px, 10vw, 54px); line-height: 1.06; letter-spacing: -.01em; max-width: 12em; }
+.lead { margin-top: 20px; font-size: 19px; max-width: 30em; }
+.alt { margin-top: 12px; font-size: 16px; color: var(--mudo); max-width: 30em; }
+.store { margin-top: 20px; font-size: 15px; color: var(--mudo); max-width: 34em; }
+
+.q { position: relative; padding: 34px 0 40px; border-top: 1px solid var(--ouro); }
+.num-row { display: flex; align-items: baseline; gap: 14px; }
+.num { font-family: var(--serif); font-size: 64px; line-height: 1; color: var(--ouro-esc); }
+.q[data-done="1"] .num { color: var(--azul); }
+.done { font-size: 16px; font-weight: 700; }
+.done::before { content: "\2713\00a0"; }
+.q h2 { margin-top: 14px; font-size: clamp(26px, 6.6vw, 32px); line-height: 1.22; max-width: 22em; }
+.help { margin-top: 10px; font-size: 16px; color: var(--mudo); max-width: 32em; }
+.plain h2 { margin-top: 0; }
+@media (min-width: 760px) {
+  .q.numbered { padding-left: 104px; }
+  .q.numbered .num-row { position: absolute; left: 0; top: 34px; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .q.numbered h2 { margin-top: 4px; }
+}
+
+.opts { display: grid; gap: 10px; margin-top: 22px; max-width: 30em; }
+.opt { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 54px; padding: 10px 16px; border: 1px solid var(--borda); border-radius: 4px; background: var(--branco); text-align: left; cursor: pointer; font-size: 17px; }
+.opt:hover { border-color: var(--azul); }
+.mark { flex: none; width: 22px; height: 22px; border: 1.5px solid var(--azul); border-radius: 50%; background: var(--branco); position: relative; }
+.opts.multi .mark { border-radius: 4px; }
+.opt[aria-pressed="true"] { background: var(--celeste); border-color: var(--azul); box-shadow: inset 0 0 0 1px var(--azul); font-weight: 700; }
+.opt[aria-pressed="true"] .mark { background: var(--azul); box-shadow: inset 0 0 0 4px var(--celeste); }
+.opts.multi .opt[aria-pressed="true"] .mark { box-shadow: none; }
+.opts.multi .opt[aria-pressed="true"] .mark::after { content: ""; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px; border: solid var(--perola); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+
+.field { margin-top: 22px; max-width: 34em; }
+.field label { display: block; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+textarea { display: block; width: 100%; min-height: 120px; padding: 14px 16px; border: 1px solid var(--borda); border-radius: 4px; background: var(--branco); resize: vertical; line-height: 1.55; }
+textarea::placeholder { color: var(--mudo); opacity: 1; }
+textarea:focus { border-color: var(--azul); box-shadow: inset 0 0 0 1px var(--azul); }
+
+details { margin-top: 12px; max-width: 34em; }
+summary { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; font-weight: 700; list-style: none; text-decoration: underline; text-decoration-color: var(--ouro); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 22px; line-height: 1; text-decoration: none; }
+details[open] summary::after { content: "\2212"; }
+.more { margin-top: 8px; padding: 4px 0 4px 18px; border-left: 2px solid var(--ouro); font-size: 16.5px; }
+.more p + p, .more p + ul, .more ul + p { margin-top: 12px; }
+.more ul { margin: 0; padding-left: 20px; }
+.more li + li { margin-top: 6px; }
+
+.read p { max-width: 34em; font-size: 18px; line-height: 1.65; }
+.read h2 { margin-bottom: 18px; font-size: clamp(30px, 8vw, 38px); }
+.read p + p { margin-top: 14px; }
+
+.final { padding: 40px 0 24px; border-top: 1px solid var(--ouro); }
+.final button { min-height: 54px; padding: 0 28px; border: 0; border-radius: 4px; background: var(--azul); color: var(--perola); font-weight: 700; font-size: 17px; cursor: pointer; }
+.final button:hover { background: #0F2133; }
+.final .row { display: flex; flex-wrap: wrap; gap: 12px; }
+.final .row button { min-width: 240px; }
+.final button.sec { background: var(--branco); color: var(--azul); border: 1px solid var(--azul); }
+.final button.sec:hover { background: var(--celeste); }
+.final p { margin-top: 14px; font-size: 15px; color: var(--mudo); max-width: 32em; }
+.final textarea { margin-top: 14px; }
+.foot { padding: 8px 0 44px; font-size: 14px; color: var(--mudo); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="bar" aria-live="polite">
+  <div class="wrap"><span id="m-text">0 de 9 respondidas</span></div>
+  <div class="track"><i id="m-bar"></i></div>
+</div>
+
+<main class="wrap">
+  <header class="intro">
+    <svg viewBox="0 0 320 170" role="img" aria-label="Flor de lótus sobre o símbolo do infinito" fill="none" stroke="#816536" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M160 108 C120 61 88 59 64 72 C39 85 39 131 64 144 C88 157 120 155 160 108 C200 61 232 59 256 72 C281 85 281 131 256 144 C232 157 200 155 160 108 Z"/><path d="M160 76 C140 58 140 35 160 12 C180 35 180 58 160 76"/><path d="M160 76 C132 78 111 57 107 34 C132 37 151 54 160 76 M160 76 C188 78 209 57 213 34 C188 37 169 54 160 76"/></svg>
+    <h1>Nove perguntas para começar</h1>
+    <p class="lead">Lu, responde do jeito que vier, no seu tempo. Pode escrever ou ditar pelo microfone do teclado.</p>
+    <p class="alt">Prefere mandar áudio? Manda no WhatsApp, como sempre. Eu junto tudo.</p>
+    <p class="store">Suas respostas ficam salvas neste aparelho. No fim da página, um botão abre o WhatsApp com tudo escrito.</p>
+  </header>
+
+  <div id="cards"></div>
+
+  <div class="final">
+    <div class="row">
+      <button type="button" id="wa-btn">Enviar pelo WhatsApp</button>
+      <button type="button" class="sec" id="copy-btn">Copiar minhas respostas</button>
+    </div>
+    <p id="copy-msg">Enviar abre o WhatsApp com tudo escrito. É só escolher a nossa conversa e mandar. Se não abrir, copia e cola lá.</p>
+    <textarea id="copy-out" rows="8" hidden readonly aria-label="Suas respostas, prontas para copiar"></textarea>
+  </div>
+  <div class="foot">Mushyland</div>
+</main>
+
+<script>
+var Q = [
+  { id: 'q01', n: 1, t: 'Você disse “eu não deixo nada me tirar do eixo”. Tem uma oração ou outra frase que você repete para você mesma nos dias difíceis?', ph: 'Escreve a frase, do jeito que você a diz.' },
+  { id: 'q02', n: 2, t: 'Você disse que o seu poder é a comunicação. Me conta uma vez em que isso fez diferença para alguém.', ph: 'Pode ser curto. O que aconteceu e o que mudou para a pessoa.' },
+  { id: 'q03', n: 3, t: 'Que perfis ou marcas você admira? Pode ser de qualquer área.', help: 'Cola o @ ou o link de cada um. Se for um print, manda no WhatsApp.', ph: '@perfil, link, nome da marca...' },
+  { id: 'q04', n: 4, t: 'E com quais você não quer parecer de jeito nenhum?', ph: '@perfil, link, nome da marca...' },
+  { id: 'q05', n: 5, t: 'Tem alguma palavra que você nunca usaria para falar de você?', ph: 'Uma ou várias.' },
+  { id: 'q06', n: 6, t: 'O seu esporte é o beach tennis?', ch: ['Sim, é beach tennis', 'Não, é outro'], lab: 'Se for outro, qual? (opcional)', ph: 'O nome do esporte.' },
+  { id: 'q07', n: 7, t: 'Posso dizer que você cuida de gente no trabalho, ou o cargo pede reserva?', ch: ['Pode dizer', 'Prefiro reservar o cargo'], lab: 'Quer explicar? (opcional)', ph: 'Como você prefere que apareça.' },
+  { id: 'q08', n: 8, t: 'Você pensa em registrar a marca Luciana Rosah? Para quê?', help: 'Pode marcar mais de uma. Os passos e os valores estão em “Entender melhor”, logo abaixo.', ch: ['Conteúdo', 'Curso', 'Evento', 'Atendimento', 'Ainda não sei'], multi: true, lab: 'Quer acrescentar? (opcional)', ph: 'O que você tem em mente.', more: 'registro' },
+  { id: 'q09', n: 9, t: 'O endereço lucianarosah.com.br está livre hoje. Quer garantir?', help: 'Os valores e o que eu achei estão em “Entender melhor”, logo abaixo.', ch: ['Quero garantir', 'Quero entender melhor', 'Agora não'], lab: 'Quer acrescentar? (opcional)', ph: 'Alguma dúvida ou preferência.', more: 'endereco' }
+];
+var MAIS = {
+  registro: { s: 'Entender melhor', p: [
+    'Você não precisa decidir agora, é só para ter a dimensão. O registro no INPI, se for aprovado, dá direito de uso exclusivo do nome no ramo registrado. Os passos:',
+    ['Busca formal de nomes parecidos, com um especialista.',
+     'Pedido no INPI: R$ 440 por área de atuação para pessoa física (o valor cheio é R$ 880).',
+     'Análise de alguns meses. O pedido pode ser aprovado, barrado ou contestado por quem já tem marca parecida.',
+     'Aprovada, a marca vale por 10 anos, sem outra taxa nesse período. A renovação, a cada 10 anos, custa R$ 500 para pessoa física. (Tabela do INPI de dezembro de 2025.)'],
+    'Se um advogado de marcas cuidar disso, entra o valor dele. A gente decide junto quando o projeto pedir.' ] },
+  endereco: { s: 'Entender melhor', p: [
+    'Hoje, quem digita o seu nome sem o H cai em lucianarosa.com.br, que é de uma cabeleireira de nome parecido. O endereço com H está livre e custa R$ 40 por ano no Registro.br, onde se compram endereços .br (R$ 76 por 2 anos, R$ 184 por 5). Sei que o foco agora é o Instagram, então sem pressão.',
+    'O pagamento é seu e o endereço fica no seu CPF. Te explico como comprar, ou faço por você se me autorizar.',
+    'No Instagram, o @lucianarosah e o @luciana.rosah já são de outras Lucianas Rosa. O seu @luurosah segue valendo, não precisa trocar. Se um dia quiser uma conta reserva, estes parecem livres hoje: @sou.lucianarosah, @lucianarosah.oficial e @lucianarosahoficial. Só dá para ter certeza na hora de criar.' ] }
+};
+var NOME = { id: 'nome', t: 'Sobre o nome da marca', lab: 'O que você pensa sobre isso? (opcional)', ph: 'Pode ser uma frase.',
+  p: ['Você já tinha confirmado Luciana Rosah, mas pesquisei os dois nomes e quero te mostrar o que achei.',
+      ['Alma Infinita:', ' não achei marca em vigor no INPI, o órgão que registra marcas no Brasil. Mas já existem um perfil e um site de meditação e espiritualidade em espanhol com esse nome, pequenos (@almainfinitaoficial e almainfinita.org). Como nome principal, a marca deixaria de ser você.'],
+      ['Luciana Rosah:', ' é como as pessoas te conhecem. A ressalva é o registro. Existem marcas “Luciana Rosa”, sem o H, em beleza e em cursos e eventos, e uma delas é de uma pregadora, perto do seu público. Por ser tão parecido, um pedido de registro pode ser barrado ou contestado. Por isso a busca formal de um especialista vem antes de pagar qualquer taxa. Mesmo assim, é a escolha que eu recomendo: a marca fica sendo você, e a Alma Infinita continua como série dentro dela.'],
+      'A série não precisa de perfil próprio. Ela vive no seu @luurosah.'] };
+var FIM = { id: 'fim', t: 'Quer me contar mais alguma coisa?', lab: 'Escreve ou cola o que quiser (opcional)', ph: 'Um pensamento, um link ou uma dúvida.' };
+
+var LS = 'luciana-rosah-painel-v1';
+var answers = {};
+try { answers = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { answers = {}; }
+
+function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function has(id) { var a = answers[id]; return !!(a && (((a.texto || '').trim()) || (a.escolhas && a.escolhas.length))); }
+function cur(id) { if (!answers[id]) answers[id] = { escolhas: [], texto: '' }; if (!answers[id].escolhas) answers[id].escolhas = []; return answers[id]; }
+
+function field(item, parent, labText) {
+  var f = el('div', 'field'), ta = el('textarea'); ta.id = 't-' + item.id; ta.placeholder = item.ph || ''; ta.rows = 4;
+  if (labText) { var lb = el('label', null, labText); lb.htmlFor = ta.id; f.append(lb); } else ta.setAttribute('aria-labelledby', 'h-' + item.id);
+  ta.addEventListener('input', function () { cur(item.id).texto = ta.value; commit(item.id); });
+  f.append(ta); parent.append(f);
+}
+function pick(item, o) {
+  var a = cur(item.id), i = a.escolhas.indexOf(o);
+  if (item.multi) { if (i >= 0) a.escolhas.splice(i, 1); else a.escolhas.push(o); }
+  else a.escolhas = i >= 0 ? [] : [o];
+  commit(item.id);
+}
+function details(m) {
+  var d = el('details'), s = el('summary', null, m.s), b = el('div', 'more');
+  m.p.forEach(function (x) { if (Array.isArray(x)) { var ul = el('ul'); x.forEach(function (t) { ul.append(el('li', null, t)); }); b.append(ul); } else b.append(el('p', null, x)); });
+  d.append(s, b); return d;
+}
+function paras(parent, list) {
+  list.forEach(function (t) { var p = el('p'); if (Array.isArray(t)) { p.append(el('strong', null, t[0]), document.createTextNode(t[1])); } else p.textContent = t; parent.append(p); });
+}
+function build() {
+  var box = document.getElementById('cards');
+  Q.forEach(function (item) {
+    if (item.n === 8) {
+      var n = el('section', 'q read plain'); n.id = NOME.id;
+      var nh = el('h2', null, NOME.t); nh.id = 'h-nome'; n.append(nh); paras(n, NOME.p); field(NOME, n, NOME.lab); box.append(n);
+    }
+    var s = el('section', 'q numbered'); s.id = item.id;
+    var nr = el('div', 'num-row'), dn = el('span', 'done', 'Respondida'); dn.hidden = true; nr.append(el('span', 'num', String(item.n)), dn);
+    var h = el('h2', null, item.t); h.id = 'h-' + item.id; s.append(nr, h);
+    if (item.help) s.append(el('p', 'help', item.help));
+    if (item.ch) {
+      var g = el('div', 'opts' + (item.multi ? ' multi' : '')); g.setAttribute('role', 'group'); g.setAttribute('aria-labelledby', 'h-' + item.id);
+      item.ch.forEach(function (o) {
+        var b = el('button', 'opt'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+        b.append(el('span', 'mark'), el('span', 'lbl', o));
+        b.addEventListener('click', function () { pick(item, o); }); g.append(b);
+      });
+      s.append(g);
+    }
+    field(item, s, item.lab);
+    if (item.more) s.append(details(MAIS[item.more]));
+    box.append(s);
+  });
+  var f = el('section', 'q plain'); f.id = FIM.id; var fh = el('h2', null, FIM.t); fh.id = 'h-fim'; f.append(fh); field(FIM, f, FIM.lab); box.append(f);
+}
+
+function render() {
+  var done = 0;
+  Q.forEach(function (item) {
+    var s = document.getElementById(item.id), ok = has(item.id), a = answers[item.id] || { escolhas: [] };
+    if (ok) done++;
+    s.dataset.done = ok ? '1' : '0';
+    s.querySelector('.done').hidden = !ok;
+    s.querySelectorAll('.opt').forEach(function (b) { b.setAttribute('aria-pressed', String(a.escolhas.indexOf(b.querySelector('.lbl').textContent) >= 0)); });
+  });
+  [Q, [NOME], [FIM]].forEach(function (list) { list.forEach(function (item) {
+    var ta = document.getElementById('t-' + item.id), a = answers[item.id];
+    if (ta && a && document.activeElement !== ta && ta.value !== (a.texto || '')) ta.value = a.texto || '';
+  }); });
+  document.getElementById('m-text').textContent = done === Q.length ? 'Tudo respondido. Obrigada!' : done + ' de ' + Q.length + ' respondidas';
+  document.getElementById('m-bar').style.width = (100 * done / Q.length) + '%';
+}
+
+function persistLocal() { try { localStorage.setItem(LS, JSON.stringify(answers)); } catch (e) {} }
+function commit(id) { answers[id].em = new Date().toISOString(); persistLocal(); render(); }
+
+function summaryText() {
+  var out = ['Estudo da marca: respostas da Luciana', ''];
+  Q.forEach(function (item) {
+    var a = answers[item.id]; if (!has(item.id)) return;
+    out.push(item.n + '. ' + item.t);
+    if (a.escolhas && a.escolhas.length) out.push('   ' + a.escolhas.join(', '));
+    if ((a.texto || '').trim()) out.push('   ' + a.texto.trim());
+  });
+  [NOME, FIM].forEach(function (item) { var a = answers[item.id]; if (a && (a.texto || '').trim()) { out.push(item.t); out.push('   ' + a.texto.trim()); } });
+  return out.join('\n');
+}
+document.getElementById('copy-btn').addEventListener('click', function () {
+  var txt = summaryText(), out = document.getElementById('copy-out'), msg = document.getElementById('copy-msg');
+  out.value = txt;
+  var fallback = function () { out.hidden = false; out.focus(); out.select(); msg.textContent = 'Selecionei o texto abaixo. Copia e cola no WhatsApp.'; };
+  try { navigator.clipboard.writeText(txt).then(function () { msg.textContent = 'Copiado. Agora é só colar no WhatsApp.'; }, fallback); } catch (e) { fallback(); }
+});
+
+document.getElementById('wa-btn').addEventListener('click', function () {
+  var msg = document.getElementById('copy-msg');
+  if (!Object.keys(answers).some(has)) { msg.textContent = 'Escreve ou escolhe pelo menos uma resposta antes de enviar.'; return; }
+  window.open('https://wa.me/?text=' + encodeURIComponent(summaryText()), '_blank', 'noopener');
+});
+
+build(); render();
+</script>
+</body>
+</html>
