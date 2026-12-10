@@ -423,6 +423,18 @@
      "img": "img/96b163dddadd.jpg",
      "estado": "andamento",
      "texto": "A mesma letra sem nenhum gesto, para comparar. Portão: aprovado como base."
+    },
+    {
+     "titulo": "Sistema: o símbolo sem moldura em três tamanhos (versoes, painel 3)",
+     "img": "img/766b975febdc.jpg",
+     "estado": "andamento",
+     "texto": "A espiral cheia, traço grosso e ponta densa, segura em 16, 32 e 64 px. No vetor, abrir a ponta de folha para não ler 9. Portão: aprovado."
+    },
+    {
+     "titulo": "Letra com a gota do l redonda (r2-simbolo, painel 4)",
+     "img": "img/3a4e9e7a7580.jpg",
+     "estado": "andamento",
+     "texto": "Mais uma variação da gota do l, para comparar com as da leva 1. Portão: aprovado."
     }
    ]
   }
