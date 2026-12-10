@@ -2,22 +2,24 @@
 <html lang="pt-BR"><meta charset="utf-8"><title>Canvas Alma Rosah</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#1c1210;color:#F6E5D9;font-family:'Avenir Next',sans-serif}
-header{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;gap:16px;align-items:center;padding:10px 16px;background:#0D0604}
-header b{font-size:17px;white-space:nowrap}header span{font-size:14px;color:#d9c7bb;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-header button{font:600 14px 'Avenir Next',sans-serif;padding:7px 12px;border-radius:10px;border:2px solid #3a2a26;background:#2a1d1a;color:#F6E5D9;cursor:pointer}
-#vp{position:absolute;inset:52px 0 0 0;cursor:grab}#vp.arr{cursor:grabbing}
-#mundo{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;gap:64px;padding:48px;align-items:flex-start}
-.etapa{width:440px;flex:none;display:flex;flex-direction:column;gap:18px}
+body{margin:0;background:#1c1210;color:#F6E5D9;font-family:'Avenir Next',sans-serif}
+header{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:12px 16px;background:#0D0604}
+header b{font-size:19px}header span{font-size:15px;line-height:1.4;color:#d9c7bb}
+#mundo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:56px 40px;padding:32px;align-items:start}
+@media (max-width:600px){#mundo{padding:24px 16px}}
+.etapa{min-width:0;display:flex;flex-direction:column;gap:16px}
 .etapa h2{margin:0;font-size:24px;color:#F6E5D9}.etapa h2 small{display:block;font-size:14px;color:#FF66A9;letter-spacing:.04em;margin-bottom:4px}
 .etapa p.o{margin:0;font-size:15px;line-height:1.45;color:#e8d8cc}
+.palco{display:grid}.palco>.card{grid-area:1/1}.palco>.card:not(.ativo){visibility:hidden}
 .card{background:#F6E5D9;color:#0D0604;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.card img{width:100%;border-radius:8px;background:#fff;cursor:zoom-in}
-.card b{font-size:16px}.card p{margin:0;font-size:14px;line-height:1.4}
+.card img{width:100%;aspect-ratio:4/3;max-height:42vh;object-fit:contain;border-radius:8px;background:#fff;cursor:zoom-in}
+.semimg{aspect-ratio:4/3;max-height:42vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;border-radius:8px;background:#fff;font:700 26px/1.3 'Avenir Next',sans-serif;text-align:center}
+.card b{font-size:18px}.card p{margin:0;font-size:15px;line-height:1.45}
 .st{align-self:flex-start;font:700 13px 'Avenir Next',sans-serif;padding:3px 10px;border-radius:999px}
 .st.aprovado{background:#1E6B38;color:#fff}.st.recusado{background:#9E1F1A;color:#fff}.st.andamento{background:#4A1650;color:#fff}.st.falta{background:transparent;color:#4A1650;border:2px dashed #4A1650}
+.st:empty{display:none}
 .card.recusado img{opacity:.55}
-.acoes{display:flex;gap:8px}.acoes button{flex:1}
+.acoes{display:flex;flex-wrap:wrap;gap:8px}.acoes button{flex:1 1 auto}
 .card button{font:700 18px 'Avenir Next',sans-serif;min-height:52px;padding:8px 14px;border-radius:10px;border:3px solid;background:#F6E5D9;cursor:pointer}
 .ap{color:#1E6B38;border-color:#1E6B38}.rp{color:#9E1F1A;border-color:#9E1F1A}.comentar{color:#4A1650;border-color:#4A1650}
 .ap[aria-pressed=true]{background:#1E6B38;color:#fff}.rp[aria-pressed=true]{background:#9E1F1A;color:#fff}.card .enviar{background:#4A1650;color:#fff;border-color:#4A1650}
@@ -30,40 +32,63 @@ header button{font:600 14px 'Avenir Next',sans-serif;padding:7px 12px;border-rad
 .coment li{background:#fff;border-left:4px solid #4A1650;padding:6px 10px;font-size:15px;line-height:1.4;white-space:pre-wrap}
 .coment time{display:block;font-size:13px;font-weight:700;color:#4A1650}
 .card p:empty,.coment:empty{display:none}
+.nav{display:flex;align-items:center;gap:8px}
+.nav button{font:700 18px 'Avenir Next',sans-serif;min-height:52px;padding:8px 14px;border-radius:10px;border:3px solid #F6E5D9;background:#2a1d1a;color:#F6E5D9;cursor:pointer}
+.conta{flex:1;text-align:center;font-size:18px;font-weight:700;white-space:nowrap}
+.faixa{display:flex;gap:16px;overflow-x:auto;padding:14px;margin:-8px -14px 0;scrollbar-color:#F6E5D9 #2a1d1a}
+.mini{flex:none;width:136px;display:flex;flex-direction:column;gap:6px;padding:6px;border:0;border-radius:10px;background:#F6E5D9;color:#0D0604;cursor:pointer;text-align:left}
+.mini img,.mini .sem{display:block;width:124px;height:93px;object-fit:cover;border-radius:6px;background:#fff}
+.mini .sem{display:flex;align-items:center;padding:8px;box-sizing:border-box;overflow:hidden;font:700 14px/1.25 'Avenir Next',sans-serif}
+.mini[aria-current=true]{background:#FF66A9;outline:5px solid #FF66A9;outline-offset:3px}
+.nav button:focus-visible{outline:3px solid #FF66A9;outline-offset:3px}
+.mini:focus-visible{outline:5px solid #FF66A9;outline-offset:3px;box-shadow:0 0 0 12px #F6E5D9}
 #zoom{position:fixed;inset:0;background:rgba(13,6,4,.95);display:none;z-index:9;align-items:center;justify-content:center;cursor:zoom-out}#zoom img{max-width:94vw;max-height:94vh}
-#vazio{position:absolute;top:120px;left:40px;font-size:18px;max-width:640px;line-height:1.5}
+#vazio{font-size:18px;max-width:640px;line-height:1.5}
 </style>
-<header><b id="titulo">Quadro do processo</b><span id="sub"></span><span style="flex:1"></span>
-<button id="caber">Ver tudo</button><button id="menos">-</button><button id="mais">+</button></header>
-<div id="vp"><div id="mundo"></div></div>
+<header><b id="titulo">Quadro do processo</b><span id="sub"></span></header>
+<main id="mundo"></main>
 <div id="zoom"><img alt=""></div>
 <script>
 // O roteiro vem de fora do repo (?r=caminho/quadro.json): dado e imagem de cliente não entram no git.
 const q = new URLSearchParams(location.search).get('r') || 'quadro.json';
-const mundo = document.getElementById('mundo'), vp = document.getElementById('vp');
-let z = .5, x = 0, y = 0;
-const aplicar = () => mundo.style.transform = `translate(${x}px,${y}px) scale(${z})`;
+const mundo = document.getElementById('mundo');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NOME = {aprovado: 'aprovado', recusado: 'recusado', andamento: 'em andamento', falta: 'falta fazer'};
+// ponytail: a miniatura carrega a mesma imagem de 1600 px (6,7 MB no quadro todo); gerar miniatura no publicar-canvas.py se pesar no celular.
 function montar(r, base) {
   document.getElementById('titulo').textContent = r.titulo || 'Quadro do processo';
   document.getElementById('sub').textContent = r.subtitulo || '';
   document.title = r.titulo || document.title;
-  mundo.innerHTML = r.etapas.map((e, i) => `<section class="etapa">
+  mundo.innerHTML = r.etapas.map((e, i) => { const cs = e.cards || []; return `<section class="etapa">
     <h2><small>${String(i + 1).padStart(2, '0')} · ${esc(e.fase)}</small>${esc(e.nome)}</h2>
     ${e.objetivo ? `<p class="o">${esc(e.objetivo)}</p>` : ''}
-    ${(e.cards || []).map(c => `<div class="card ${esc(c.estado)}" data-card="${esc(c.titulo)}">
-      ${c.estado ? `<span class="st ${esc(c.estado)}">${esc({aprovado:'aprovado',recusado:'recusado',andamento:'em andamento',falta:'falta fazer'}[c.estado] || c.estado)}</span>` : ''}
-      ${c.img ? `<img loading="lazy" src="${esc(new URL(c.img, base))}" alt="${esc(c.titulo)}">` : ''}
+    <div class="palco">${cs.map((c, j) => `<div class="card ${esc(c.estado)}" data-card="${esc(c.titulo)}" data-i="${j}">
+      ${c.estado ? `<span class="st ${esc(c.estado)}">${esc(NOME[c.estado] || c.estado)}</span>` : ''}
+      ${c.img ? `<img loading="lazy" src="${esc(new URL(c.img, base))}" alt="${esc(c.titulo)}">` : `<div class="semimg" aria-hidden="true">${esc(c.titulo)}</div>`}
       <b>${esc(c.titulo)}</b>${c.texto ? `<p>${esc(c.texto)}</p>` : ''}
       <div class="acoes"><button class="ap" data-voto="aprovado">Aprovar</button><button class="rp" data-voto="recusado">Reprovar</button><button class="comentar" aria-expanded="false">Comentar</button></div>
       <p class="meu" aria-live="polite"></p>
       <div class="form" hidden><textarea rows="3" maxlength="2000" aria-label="Comentário sobre ${esc(c.titulo)}"></textarea><button class="enviar">Enviar comentário</button></div>
       <p class="aviso" aria-live="polite"></p>
-      <ul class="coment"></ul></div>`).join('')}
-  </section>`).join('');
+      <ul class="coment"></ul></div>`).join('')}</div>
+    ${cs.length > 1 ? `<div class="nav"><button data-passo="-1">← Anterior</button><span class="conta" aria-live="polite"></span><button data-passo="1">Próxima →</button></div>
+    <div class="faixa" role="group" aria-label="Miniaturas de ${esc(e.nome)}">${cs.map((c, j) => `<button class="mini" data-i="${j}" data-estado="${esc(c.estado)}">
+      ${c.img ? `<img loading="lazy" src="${esc(new URL(c.img, base))}" alt="${esc(c.titulo)}">` : `<span class="sem">${esc(c.titulo)}</span>`}
+      <span class="st ${esc(c.estado)}">${esc(NOME[c.estado] || c.estado || '')}</span></button>`).join('')}</div>` : ''}
+  </section>`; }).join('');
+  mundo.querySelectorAll('.etapa').forEach(s => mostrar(s, 0));
   fetch(`${SB}?quadro=eq.${QUADRO}&order=criado`, {headers: {apikey: SBK}}).then(r => r.json())
     .then(l => { linhas.push(...l); document.querySelectorAll('.card').forEach(pintar); });
-  requestAnimationFrame(() => setTimeout(caber, 300));
+}
+function mostrar(sec, i, rolar, foco) {
+  const cards = sec.querySelectorAll('.card'), minis = sec.querySelectorAll('.mini'), n = cards.length;
+  if (!n) return;
+  i = (i + n) % n; sec.dataset.i = i;
+  cards.forEach((c, j) => c.classList.toggle('ativo', j === i));
+  minis.forEach((m, j) => { m.setAttribute('aria-current', j === i); m.tabIndex = j === i ? 0 : -1; });
+  const conta = sec.querySelector('.conta'); if (conta) conta.textContent = `${i + 1} de ${n}`;
+  if (rolar && minis[i]) minis[i].scrollIntoView({block: 'nearest', inline: 'center'});
+  if (foco && minis[i]) minis[i].focus({preventScroll: true});
 }
 // Votos e comentários ficam na tabela canvas_votos do Supabase (projeto ninne); a chave publicável só insere e lê.
 const SB = 'https://ctugmahwbiimdqvjxglz.supabase.co/rest/v1/canvas_votos', SBK = 'sb_publishable_oWcrHfkRnamqeFybEodI1g_Dpe56aHm', QUADRO = 'alma-rosah';
@@ -80,6 +105,9 @@ function pintar(el) {
   });
   el.querySelector('.meu').textContent = v ? `Você ${v.voto === 'aprovado' ? 'aprovou' : 'reprovou'} em ${hora(v.criado)}.` : '';
   el.querySelector('.coment').innerHTML = minhas.filter(l => l.comentario).map(l => `<li><time>${hora(l.criado)}</time>${esc(l.comentario)}</li>`).join('');
+  const m = el.closest('.etapa').querySelector(`.mini[data-i="${el.dataset.i}"]`);
+  if (m) { const s = v ? v.voto : m.dataset.estado, st = m.querySelector('.st');
+    st.className = 'st ' + s; st.textContent = v ? `você ${v.voto === 'aprovado' ? 'aprovou' : 'reprovou'}` : (NOME[s] || s); }
 }
 async function gravar(el, corpo) {
   const aviso = el.querySelector('.aviso');
@@ -89,33 +117,27 @@ async function gravar(el, corpo) {
   if (!r?.ok) { aviso.textContent = 'Não gravou. Confira a internet e tente de novo.'; return false; }
   linhas.push(...await r.json()); aviso.textContent = ''; pintar(el); return true;
 }
-function caber() {
-  const w = mundo.scrollWidth, h = mundo.scrollHeight;
-  vp.style.top = document.querySelector('header').offsetHeight + 'px';
-  z = Math.min(1, Math.max(vp.clientWidth / w, .9 * vp.clientHeight / h)); x = 0; y = 0; aplicar();
-}
-if (!q) document.getElementById('mundo').innerHTML = '<p id="vazio">Abra com ?r= e o caminho do quadro.json do projeto (fica na pasta do cliente, fora do repo). Formato: {titulo, subtitulo, etapas:[{fase, nome, objetivo, cards:[{titulo, texto, img, estado}]}]}; estado: aprovado, recusado, andamento ou falta.</p>';
+if (!q) mundo.innerHTML = '<p id="vazio">Abra com ?r= e o caminho do quadro.json do projeto (fica na pasta do cliente, fora do repo). Formato: {titulo, subtitulo, etapas:[{fase, nome, objetivo, cards:[{titulo, texto, img, estado}]}]}; estado: aprovado, recusado, andamento ou falta.</p>';
 else fetch(q).then(r => r.json()).then(r => montar(r, new URL(q, location.href)));
-let arr = null;
-vp.onpointerdown = e => { if (e.target.closest('img,button,textarea')) return; arr = [e.clientX - x, e.clientY - y]; vp.classList.add('arr'); };
-onpointermove = e => { if (arr) { x = e.clientX - arr[0]; y = e.clientY - arr[1]; aplicar(); } };
-onpointerup = () => { arr = null; vp.classList.remove('arr'); };
-vp.onwheel = e => { e.preventDefault(); const k = Math.exp(-e.deltaY * .0015), r = vp.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
-  x = px - (px - x) * k; y = py - (py - y) * k; z *= k; aplicar(); };
-const passo = k => { const cx = vp.clientWidth / 2, cy = vp.clientHeight / 2; x = cx - (cx - x) * k; y = cy - (cy - y) * k; z *= k; aplicar(); };
-document.getElementById('mais').onclick = () => passo(1.25);
-document.getElementById('menos').onclick = () => passo(.8);
-document.getElementById('caber').onclick = caber;
+const zoom = document.getElementById('zoom');
 mundo.onclick = e => {
-  const b = e.target.closest('button'), el = e.target.closest('.card');
-  if (b?.dataset.voto) gravar(el, {voto: b.dataset.voto});
+  const b = e.target.closest('button'), el = e.target.closest('.card'), sec = e.target.closest('.etapa');
+  if (b?.classList.contains('mini')) mostrar(sec, +b.dataset.i, true);
+  else if (b?.dataset.passo) mostrar(sec, +sec.dataset.i + +b.dataset.passo, true);
+  else if (b?.dataset.voto) gravar(el, {voto: b.dataset.voto});
   else if (b?.classList.contains('comentar')) {
     const f = el.querySelector('.form'); f.hidden = !f.hidden; b.setAttribute('aria-expanded', !f.hidden);
     if (!f.hidden) f.querySelector('textarea').focus({preventScroll: true});
   } else if (b?.classList.contains('enviar')) {
     const t = el.querySelector('textarea');
     if (t.value.trim()) gravar(el, {comentario: t.value.trim()}).then(ok => { if (ok) { t.value = ''; el.querySelector('.form').hidden = true; el.querySelector('.comentar').setAttribute('aria-expanded', false); } });
-  } else if (e.target.tagName === 'IMG') { const zz = document.getElementById('zoom'); zz.querySelector('img').src = e.target.src; zz.style.display = 'flex'; } };
-document.getElementById('zoom').onclick = e => e.currentTarget.style.display = 'none';
+  } else if (e.target.tagName === 'IMG') { zoom.querySelector('img').src = e.target.src; zoom.style.display = 'flex'; } };
+mundo.onkeydown = e => {
+  const sec = e.target.closest('.etapa'), k = {ArrowLeft: -1, ArrowRight: 1}[e.key];
+  if (!k || !sec?.querySelector('.mini') || e.target.closest('.card')) return;
+  e.preventDefault(); mostrar(sec, +sec.dataset.i + k, true, e.target.classList.contains('mini'));
+};
+zoom.onclick = () => zoom.style.display = 'none';
+onkeydown = e => { if (e.key === 'Escape') zoom.style.display = 'none'; };
 </script>
 </html>
