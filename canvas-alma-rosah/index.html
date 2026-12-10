@@ -17,6 +17,19 @@ header button{font:600 14px 'Avenir Next',sans-serif;padding:7px 12px;border-rad
 .st{align-self:flex-start;font:700 13px 'Avenir Next',sans-serif;padding:3px 10px;border-radius:999px}
 .st.aprovado{background:#1E6B38;color:#fff}.st.recusado{background:#9E1F1A;color:#fff}.st.andamento{background:#4A1650;color:#fff}.st.falta{background:transparent;color:#4A1650;border:2px dashed #4A1650}
 .card.recusado img{opacity:.55}
+.acoes{display:flex;gap:8px}.acoes button{flex:1}
+.card button{font:700 18px 'Avenir Next',sans-serif;min-height:52px;padding:8px 14px;border-radius:10px;border:3px solid;background:#F6E5D9;cursor:pointer}
+.ap{color:#1E6B38;border-color:#1E6B38}.rp{color:#9E1F1A;border-color:#9E1F1A}.comentar{color:#4A1650;border-color:#4A1650}
+.ap[aria-pressed=true]{background:#1E6B38;color:#fff}.rp[aria-pressed=true]{background:#9E1F1A;color:#fff}.card .enviar{background:#4A1650;color:#fff;border-color:#4A1650}
+.card button:focus-visible,.card textarea:focus-visible{outline:3px solid #0D0604;outline-offset:3px}
+.card.v-aprovado{box-shadow:0 0 0 6px #1E6B38}.card.v-recusado{box-shadow:0 0 0 6px #9E1F1A}
+.card p.meu{font-size:16px;font-weight:700}
+.form{display:flex;flex-direction:column;gap:8px}.form[hidden]{display:none}
+.card textarea{font:17px 'Avenir Next',sans-serif;padding:10px;border-radius:8px;border:2px solid #4A1650;background:#fff;color:#0D0604;resize:vertical}
+.coment{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.coment li{background:#fff;border-left:4px solid #4A1650;padding:6px 10px;font-size:15px;line-height:1.4;white-space:pre-wrap}
+.coment time{display:block;font-size:13px;font-weight:700;color:#4A1650}
+.card p:empty,.coment:empty{display:none}
 #zoom{position:fixed;inset:0;background:rgba(13,6,4,.95);display:none;z-index:9;align-items:center;justify-content:center;cursor:zoom-out}#zoom img{max-width:94vw;max-height:94vh}
 #vazio{position:absolute;top:120px;left:40px;font-size:18px;max-width:640px;line-height:1.5}
 </style>
@@ -38,12 +51,43 @@ function montar(r, base) {
   mundo.innerHTML = r.etapas.map((e, i) => `<section class="etapa">
     <h2><small>${String(i + 1).padStart(2, '0')} · ${esc(e.fase)}</small>${esc(e.nome)}</h2>
     ${e.objetivo ? `<p class="o">${esc(e.objetivo)}</p>` : ''}
-    ${(e.cards || []).map(c => `<div class="card ${esc(c.estado)}">
+    ${(e.cards || []).map(c => `<div class="card ${esc(c.estado)}" data-card="${esc(c.titulo)}">
       ${c.estado ? `<span class="st ${esc(c.estado)}">${esc({aprovado:'aprovado',recusado:'recusado',andamento:'em andamento',falta:'falta fazer'}[c.estado] || c.estado)}</span>` : ''}
       ${c.img ? `<img loading="lazy" src="${esc(new URL(c.img, base))}" alt="${esc(c.titulo)}">` : ''}
-      <b>${esc(c.titulo)}</b>${c.texto ? `<p>${esc(c.texto)}</p>` : ''}</div>`).join('')}
+      <b>${esc(c.titulo)}</b>${c.texto ? `<p>${esc(c.texto)}</p>` : ''}
+      <div class="acoes"><button class="ap" data-voto="aprovado">Aprovar</button><button class="rp" data-voto="recusado">Reprovar</button><button class="comentar" aria-expanded="false">Comentar</button></div>
+      <p class="meu" aria-live="polite"></p>
+      <div class="form" hidden><textarea rows="3" maxlength="2000" aria-label="Comentário sobre ${esc(c.titulo)}"></textarea><button class="enviar">Enviar comentário</button></div>
+      <p class="aviso" aria-live="polite"></p>
+      <ul class="coment"></ul></div>`).join('')}
   </section>`).join('');
+  fetch(`${SB}?quadro=eq.${QUADRO}&order=criado`, {headers: {apikey: SBK}}).then(r => r.json())
+    .then(l => { linhas.push(...l); document.querySelectorAll('.card').forEach(pintar); });
   requestAnimationFrame(() => setTimeout(caber, 300));
+}
+// Votos e comentários ficam na tabela canvas_votos do Supabase (projeto ninne); a chave publicável só insere e lê.
+const SB = 'https://ctugmahwbiimdqvjxglz.supabase.co/rest/v1/canvas_votos', SBK = 'sb_publishable_oWcrHfkRnamqeFybEodI1g_Dpe56aHm', QUADRO = 'alma-rosah';
+const linhas = [];
+const hora = t => new Date(t).toLocaleString('pt-BR', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'});
+function pintar(el) {
+  const minhas = linhas.filter(l => l.card === el.dataset.card), v = minhas.filter(l => l.voto).pop();
+  el.classList.remove('v-aprovado', 'v-recusado');
+  if (v) el.classList.add('v-' + v.voto);
+  el.querySelectorAll('[data-voto]').forEach(b => {
+    const on = v?.voto === b.dataset.voto;
+    b.setAttribute('aria-pressed', on);
+    b.textContent = {aprovado: on ? 'Aprovado' : 'Aprovar', recusado: on ? 'Reprovado' : 'Reprovar'}[b.dataset.voto];
+  });
+  el.querySelector('.meu').textContent = v ? `Você ${v.voto === 'aprovado' ? 'aprovou' : 'reprovou'} em ${hora(v.criado)}.` : '';
+  el.querySelector('.coment').innerHTML = minhas.filter(l => l.comentario).map(l => `<li><time>${hora(l.criado)}</time>${esc(l.comentario)}</li>`).join('');
+}
+async function gravar(el, corpo) {
+  const aviso = el.querySelector('.aviso');
+  aviso.textContent = 'Gravando...';
+  const r = await fetch(SB, {method: 'POST', headers: {apikey: SBK, 'Content-Type': 'application/json', Prefer: 'return=representation'},
+    body: JSON.stringify({quadro: QUADRO, card: el.dataset.card, ...corpo})}).catch(() => null);
+  if (!r?.ok) { aviso.textContent = 'Não gravou. Confira a internet e tente de novo.'; return false; }
+  linhas.push(...await r.json()); aviso.textContent = ''; pintar(el); return true;
 }
 function caber() {
   const w = mundo.scrollWidth, h = mundo.scrollHeight;
@@ -53,7 +97,7 @@ function caber() {
 if (!q) document.getElementById('mundo').innerHTML = '<p id="vazio">Abra com ?r= e o caminho do quadro.json do projeto (fica na pasta do cliente, fora do repo). Formato: {titulo, subtitulo, etapas:[{fase, nome, objetivo, cards:[{titulo, texto, img, estado}]}]}; estado: aprovado, recusado, andamento ou falta.</p>';
 else fetch(q).then(r => r.json()).then(r => montar(r, new URL(q, location.href)));
 let arr = null;
-vp.onpointerdown = e => { if (e.target.tagName === 'IMG') return; arr = [e.clientX - x, e.clientY - y]; vp.classList.add('arr'); };
+vp.onpointerdown = e => { if (e.target.closest('img,button,textarea')) return; arr = [e.clientX - x, e.clientY - y]; vp.classList.add('arr'); };
 onpointermove = e => { if (arr) { x = e.clientX - arr[0]; y = e.clientY - arr[1]; aplicar(); } };
 onpointerup = () => { arr = null; vp.classList.remove('arr'); };
 vp.onwheel = e => { e.preventDefault(); const k = Math.exp(-e.deltaY * .0015), r = vp.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
@@ -62,7 +106,16 @@ const passo = k => { const cx = vp.clientWidth / 2, cy = vp.clientHeight / 2; x 
 document.getElementById('mais').onclick = () => passo(1.25);
 document.getElementById('menos').onclick = () => passo(.8);
 document.getElementById('caber').onclick = caber;
-mundo.onclick = e => { if (e.target.tagName === 'IMG') { const zz = document.getElementById('zoom'); zz.querySelector('img').src = e.target.src; zz.style.display = 'flex'; } };
+mundo.onclick = e => {
+  const b = e.target.closest('button'), el = e.target.closest('.card');
+  if (b?.dataset.voto) gravar(el, {voto: b.dataset.voto});
+  else if (b?.classList.contains('comentar')) {
+    const f = el.querySelector('.form'); f.hidden = !f.hidden; b.setAttribute('aria-expanded', !f.hidden);
+    if (!f.hidden) f.querySelector('textarea').focus({preventScroll: true});
+  } else if (b?.classList.contains('enviar')) {
+    const t = el.querySelector('textarea');
+    if (t.value.trim()) gravar(el, {comentario: t.value.trim()}).then(ok => { if (ok) { t.value = ''; el.querySelector('.form').hidden = true; el.querySelector('.comentar').setAttribute('aria-expanded', false); } });
+  } else if (e.target.tagName === 'IMG') { const zz = document.getElementById('zoom'); zz.querySelector('img').src = e.target.src; zz.style.display = 'flex'; } };
 document.getElementById('zoom').onclick = e => e.currentTarget.style.display = 'none';
 </script>
 </html>
