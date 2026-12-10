@@ -1,6 +1,6 @@
 {
  "titulo": "Canvas Alma Rosah",
- "subtitulo": "Atualizado em 09/12/2026, noite, com a direção fotográfica aprovada. Toque numa miniatura ou use as setas para trocar a imagem. Clique na imagem grande para ampliar.",
+ "subtitulo": "Atualizado em 10/12/2026 com a rodada 7 de logos. Toque numa miniatura ou use as setas para trocar a imagem. Clique na imagem grande para ampliar.",
  "etapas": [
   {
    "fase": "Ponto de partida",
@@ -298,7 +298,7 @@
     {
      "titulo": "Alma Rosah nas cores das fotos (09/12)",
      "img": "img/97c6fb06a543.jpg",
-     "estado": "andamento",
+     "estado": "recusado",
      "texto": "Cores tiradas das fotos aprovadas: pétala #F6C9C8, linho azul #A5BECB, azul de linho escuro #3F5A69 para a letra (4,9:1 na pétala, 6,7:1 no creme) e #2E4654 no linho (5,1:1). Letra v3b sem gesto. Rascunho, ainda sem o portão do diretor de arte."
     }
    ]
@@ -386,6 +386,43 @@
     {
      "titulo": "Alma Infinita, por Luciana Rosah",
      "estado": "falta"
+    }
+   ]
+  },
+  {
+   "fase": "Rodada 7",
+   "nome": "Logos da rodada 7 (10/12)",
+   "objetivo": "Gerado no Higgsfield com a letra da folha aprovada, o S3 recorte e as fotos que você aprovou. Aprove, ajuste ou reprove cada um.",
+   "cards": [
+    {
+     "titulo": "Rota 1: espiral recortada no papel (r1-simbolo, painel 2)",
+     "img": "img/fd8cff32eab6.jpg",
+     "estado": "andamento",
+     "texto": "A espiral do S3 inteira, cortada no papel de algodão, sem o quadrado de app. Portão: aprovado."
+    },
+    {
+     "titulo": "Rota 1: a espiral no centro da rosa (r1-foto, painel 1)",
+     "img": "img/80572bf842a9.jpg",
+     "estado": "andamento",
+     "texto": "A rosa vista de cima ensina o olho a ler a espiral como rosa. Portão: aprovado."
+    },
+    {
+     "titulo": "Letra: R do S3 com dois gestos de pétala (r1-simbolo, painel 4)",
+     "img": "img/ce61b961a142.jpg",
+     "estado": "andamento",
+     "texto": "R longo do S3, o l mais alto com gota e a última perna do h em pétala. Presença de longe sem peso. Portão: aprovado."
+    },
+    {
+     "titulo": "Letra: gota do l mais delicada (r1-foto, painel 4)",
+     "img": "img/ce11e38ba6aa.jpg",
+     "estado": "andamento",
+     "texto": "A gota do l mais delicada das três folhas; aqui o h saiu sem gesto. Portão: aprovado."
+    },
+    {
+     "titulo": "Letra sem gesto, controle (letra, painel 1)",
+     "img": "img/96b163dddadd.jpg",
+     "estado": "andamento",
+     "texto": "A mesma letra sem nenhum gesto, para comparar. Portão: aprovado como base."
     }
    ]
   }
