@@ -1,0 +1,393 @@
+{
+ "titulo": "Canvas Alma Rosah",
+ "subtitulo": "Atualizado em 09/12/2026, noite, com a direção fotográfica aprovada. Arraste para mover, roda do mouse para aproximar, clique na imagem para ampliar.",
+ "etapas": [
+  {
+   "fase": "Ponto de partida",
+   "nome": "A marca que ela tem",
+   "objetivo": "Reforma: mais humana e moderna, mantendo o conceito e as cores dela.",
+   "cards": [
+    {
+     "titulo": "Logo atual",
+     "img": "img/266a5d1fd08f.jpg",
+     "estado": "aprovado",
+     "texto": "Azul-marinho, dourado e creme, com lótus e infinito."
+    },
+    {
+     "titulo": "Destaques do Instagram",
+     "img": "img/f0e557506d23.jpg",
+     "texto": "Onde a marca mora primeiro: avatar e perfil."
+    }
+   ]
+  },
+  {
+   "fase": "Descoberta",
+   "nome": "Quem ela é",
+   "objetivo": "Respostas dela, arquétipos e o sentido do nome.",
+   "cards": [
+    {
+     "titulo": "Arquétipos: Mago de consciência e Cuidador",
+     "estado": "aprovado",
+     "texto": "Luciana vem de lux, luz. Rosah lembra a Rosa Mystica. 'Mudada, ressurjo a mesma', o lema da espiral."
+    },
+    {
+     "titulo": "O que os termos dela significam hoje",
+     "img": "img/b8169e72c67c.jpg",
+     "estado": "aprovado",
+     "texto": "Luminosa, delicada, atemporal: contenção com assinatura própria, sem o premium antigo."
+    },
+    {
+     "titulo": "Guia da AYU de 2021, como norte",
+     "img": "img/592635b21277.jpg",
+     "texto": "Leva a tríade curta e o ícone que é a própria palavra. Deixa de fora arco, mãos e estrelas."
+    }
+   ]
+  },
+  {
+   "fase": "Mapa",
+   "nome": "Referências por função",
+   "objetivo": "De cada referência sai uma função, nunca a identidade.",
+   "cards": [
+    {
+     "titulo": "Primeira grade (08/12)",
+     "img": "img/2ff2df3f61fa.jpg",
+     "estado": "recusado",
+     "texto": "Puxava para esporte, azul chapado e pincel pesado."
+    },
+    {
+     "titulo": "Símbolos e a letra L1",
+     "img": "img/73498f51b38c.jpg",
+     "estado": "aprovado",
+     "texto": "A Karinne escolheu a L1: serifa fina, delicada, de contraste alto."
+    },
+    {
+     "titulo": "Pinterest 09/12: topo da pasta",
+     "img": "img/fd13e8558b02.jpg",
+     "estado": "aprovado",
+     "texto": "Referências novas que ela salvou. Leitura por função em 01_referencias/pinterest-2026-12-09/leitura.md. Lótus fica fora (recusa); rosa claro, nunca bordô."
+    },
+    {
+     "titulo": "Pinterest 09/12: relevo, letra que vira flor, ligadura",
+     "img": "img/1d14c2ca0245.jpg",
+     "estado": "aprovado",
+     "texto": "Referências novas que ela salvou. Leitura por função em 01_referencias/pinterest-2026-12-09/leitura.md. Lótus fica fora (recusa); rosa claro, nunca bordô."
+    },
+    {
+     "titulo": "Pinterest 09/12: ícone sobre macro, família de ícones",
+     "img": "img/d6d70a6a6b0a.jpg",
+     "estado": "aprovado",
+     "texto": "Referências novas que ela salvou. Leitura por função em 01_referencias/pinterest-2026-12-09/leitura.md. Lótus fica fora (recusa); rosa claro, nunca bordô."
+    }
+   ]
+  },
+  {
+   "fase": "Exploração",
+   "nome": "Rodadas de logo",
+   "objetivo": "O que se testou e por que caiu.",
+   "cards": [
+    {
+     "titulo": "Folha 1: cursiva em código",
+     "img": "img/bb8c981afd18.jpg",
+     "estado": "recusado",
+     "texto": "Pior do que o logo que ela trouxe."
+    },
+    {
+     "titulo": "Folhas 2 e 3: reforma do esqueleto dela",
+     "img": "img/6ad21f286330.jpg",
+     "estado": "recusado",
+     "texto": "Mudança pequena demais para o que foi contratado."
+    },
+    {
+     "titulo": "Rodada 2 no gerador",
+     "img": "img/1cdf93d8f84e.jpg",
+     "estado": "recusado",
+     "texto": "Pobre."
+    },
+    {
+     "titulo": "Rodada 4: o h mudo em pincel",
+     "img": "img/86085af6789d.jpg",
+     "estado": "recusado",
+     "texto": "Pincel pesado, contra 'delicada e luminosa'."
+    }
+   ]
+  },
+  {
+   "fase": "Speedrun",
+   "nome": "Três rotas aplicadas",
+   "objetivo": "Insight novo, 30 ideias e três territórios já em avatar, post e cartão.",
+   "cards": [
+    {
+     "titulo": "B, mudada, ressurjo a mesma",
+     "img": "img/de9502fac0ca.jpg",
+     "estado": "aprovado",
+     "texto": "O h termina aberto e volta: um infinito feito de caminho. Aprovado pelo diretor de arte."
+    },
+    {
+     "titulo": "A, luz revelada",
+     "img": "img/2c06a44ef167.jpg",
+     "estado": "recusado",
+     "texto": "O avatar lê como o número 1."
+    },
+    {
+     "titulo": "C, rosa e manto",
+     "img": "img/5654c70fc0b3.jpg",
+     "estado": "recusado",
+     "texto": "Parece floricultura."
+    }
+   ]
+  },
+  {
+   "fase": "Exploração",
+   "nome": "Estilos da folha de símbolos (09/12)",
+   "objetivo": "Cada estilo nasce de uma função da folha aprovada.",
+   "cards": [
+    {
+     "titulo": "S1 Pétala gravada (M4+M5)",
+     "img": "img/28a77dd30cde.jpg",
+     "estado": "recusado",
+     "texto": "Cópia literal de M5 com M4; rosa inteira parece floricultura."
+    },
+    {
+     "titulo": "S2 Trajetória (M3+E1)",
+     "img": "img/90c4e9f18635.jpg",
+     "estado": "recusado",
+     "texto": "Lema grafado errado; avatar vira anéis, perto de alvo ou mandala."
+    },
+    {
+     "titulo": "S3 Recorte (M2+K4)",
+     "img": "img/b42b95b84db5.jpg",
+     "estado": "recusado",
+     "texto": "Forma lê como onda; quadrado vira ícone de app."
+    },
+    {
+     "titulo": "S4 Espiral áurea (E2+K1+K3)",
+     "img": "img/a802b6799135.jpg",
+     "estado": "recusado",
+     "texto": "Lema grafado errado; espiral aparece desenhada; degradê já recusado."
+    },
+    {
+     "titulo": "S5 Céu e névoa (P1-P5+K1)",
+     "img": "img/de92b85b4fa1.jpg",
+     "estado": "recusado",
+     "texto": "Avatar sem contraste; genérico do nicho."
+    },
+    {
+     "titulo": "S2b Trajetória, rodada 2",
+     "img": "img/6d35d3f5e4a8.jpg",
+     "estado": "recusado",
+     "texto": "Lema errado de novo; avatar lê como ícone de carregando."
+    },
+    {
+     "titulo": "S4b Espiral áurea, rodada 2",
+     "img": "img/c6e3eff799d4.jpg",
+     "estado": "recusado",
+     "texto": "Lema certo, mas a espiral saiu em fio dourado e desenhada."
+    },
+    {
+     "titulo": "S5b Céu e névoa, rodada 2",
+     "img": "img/331059f5a1ef.jpg",
+     "estado": "recusado",
+     "texto": "Nome branco sem contraste no post; direção genérica do nicho."
+    },
+    {
+     "titulo": "S2c Trajetória, rodada 3 (texto em vetor)",
+     "img": "img/77a973311081.jpg",
+     "estado": "aprovado",
+     "texto": "Aprovada pelo diretor de arte. Função de origem: M3 + E1. O lema corre contínuo no oito, cruzamentos no vão entre palavras, vão igual em todo o caminho, AA 10:1."
+    },
+    {
+     "titulo": "S4c Espiral áurea, rodada 3",
+     "img": "img/ebdd07bf0a6e.jpg",
+     "estado": "recusado",
+     "texto": "Encerrada na rodada 3. Espiral lida pelo lema em curva e AA ok, mas papel, pétala e linho serviriam a qualquer terapeuta; sem foto nova para K1 e K3 não sai do genérico."
+    }
+   ]
+  },
+  {
+   "fase": "Construção",
+   "nome": "Letra e gesto",
+   "objetivo": "Base de letra licenciada, e o h e a linha desenhados para ela.",
+   "cards": [
+    {
+     "titulo": "Bases do Fontshare (livres para logo)",
+     "img": "img/92f00c58764e.jpg",
+     "estado": "andamento",
+     "texto": "Recomendação: Zodiak Thin. Falta o ok para baixar."
+    },
+    {
+     "titulo": "O h com a linha de pena",
+     "estado": "falta",
+     "texto": "Espessura de pena, viva a 32 px, crescendo no ritmo da espiral."
+    },
+    {
+     "titulo": "Bateria: 16, 32 e 110 px, uma cor, fundos",
+     "estado": "falta"
+    },
+    {
+     "titulo": "Letra própria da Mushyland (09/12)",
+     "img": "img/fc016d1b521e.jpg",
+     "estado": "recusado",
+     "texto": "Desenhada do zero em Bézier por script, sem fonte baixada. Portão: volta. Duas rodadas; falta pé do L longe do u, ligadura sa sem degrau, contraste mais alto. Ícone da rota 1 recusado duas vezes (gota com espiral, depois rolinho)."
+    },
+    {
+     "titulo": "Letra cruzada S3 com Olive & Citrus (09/12)",
+     "img": "img/c209e66db9cb.jpg",
+     "estado": "recusado",
+     "texto": "Quatro rodadas: Instrument, Cormorant e Noto com espiral no h, pingo em pétala e fio entre c e i. A Karinne achou os gestos péssimos. Fica o nome do S3 sem gesto."
+    },
+    {
+     "titulo": "S3 recorte retomado, espiral em Bézier (09/12)",
+     "img": "img/833b08520407.jpg",
+     "estado": "andamento",
+     "texto": "A Karinne pediu para voltar ao S3. Espiral redesenhada com 12 nós, sem o quadrado de app no ícone final. Forma aprovada pelo diretor de arte (creme 25,9% contra 26,3% da original). Nome em Noto Serif Display fina, sem gesto, fiel ao S3. Azul #80858B. Falta só o teste em tamanho pequeno."
+    },
+    {
+     "titulo": "Alma Rosah, versão A empilhada (09/12)",
+     "img": "img/ab176afc8b40.jpg",
+     "estado": "recusado",
+     "texto": "Nome novo sobre a espiral S3. Diretor de arte: volta, letra fina some pequena e linhas abertas demais."
+    },
+    {
+     "titulo": "Alma Rosah, versão B horizontal (09/12)",
+     "img": "img/c1a3476ee73f.jpg",
+     "estado": "recusado",
+     "texto": "Ícone ao lado do nome. Diretor: proporção boa, letra some a 48 px."
+    },
+    {
+     "titulo": "Alma Rosah, versão C com assinatura (09/12)",
+     "img": "img/e2821355e09f.jpg",
+     "estado": "recusado",
+     "texto": "Com por Luciana Rosah embaixo. Diretor: bloco fora do centro, Rosah repetido."
+    },
+    {
+     "titulo": "Referência de fonte da Karinne 1 (09/12)",
+     "img": "img/55a17b7251f4.jpg",
+     "estado": "andamento",
+     "texto": "Letra encorpada, contraste médio. Base da próxima rodada do nome."
+    },
+    {
+     "titulo": "Referência de fonte da Karinne 2 (09/12)",
+     "img": "img/47ada3e467fc.jpg",
+     "estado": "andamento",
+     "texto": "Mesma família de letra, presença de longe."
+    },
+    {
+     "titulo": "Alma Rosah, letra encorpada: peso 450 (09/12)",
+     "img": "img/f55cb37981f4.jpg",
+     "estado": "andamento",
+     "texto": "Rodada 2, a partir das referências de fonte da Karinne. Rascunho, ainda sem o portão do diretor de arte."
+    },
+    {
+     "titulo": "Alma Rosah, letra encorpada: peso 520 (09/12)",
+     "img": "img/5586e5f6143e.jpg",
+     "estado": "andamento",
+     "texto": "Rodada 2, a partir das referências de fonte da Karinne. Rascunho, ainda sem o portão do diretor de arte."
+    },
+    {
+     "titulo": "Alma Rosah, letra encorpada: peso 450 larga (09/12)",
+     "img": "img/c036573d4808.jpg",
+     "estado": "andamento",
+     "texto": "Rodada 2, a partir das referências de fonte da Karinne. Rascunho, ainda sem o portão do diretor de arte."
+    },
+    {
+     "titulo": "Alma Rosah, letra encorpada: Gloock (09/12)",
+     "img": "img/7fa6a3e7f29f.jpg",
+     "estado": "andamento",
+     "texto": "Rodada 2, a partir das referências de fonte da Karinne. Rascunho, ainda sem o portão do diretor de arte."
+    },
+    {
+     "titulo": "Alma Rosah nas cores das fotos (09/12)",
+     "img": "img/97c6fb06a543.jpg",
+     "estado": "andamento",
+     "texto": "Cores tiradas das fotos aprovadas: pétala #F6C9C8, linho azul #A5BECB, azul de linho escuro #3F5A69 para a letra (4,9:1 na pétala, 6,7:1 no creme) e #2E4654 no linho (5,1:1). Letra v3b sem gesto. Rascunho, ainda sem o portão do diretor de arte."
+    }
+   ]
+  },
+  {
+   "fase": "Direção fotográfica",
+   "nome": "Prompts aprovados (09/12)",
+   "objetivo": "Luz natural lateral, creme pérola, azul suave, rosa só em ponto, grão leve. Cada card traz o prompt que gerou a foto, para a IA repetir o estilo.",
+   "cards": [
+    {
+     "titulo": "r1-rosa-branca-cima (1:1)",
+     "img": "img/7db96b91e1ce.jpg",
+     "estado": "aprovado",
+     "texto": "Prompt aprovado, Nano Banana Pro Unlimited no Higgsfield: Top-down photograph of a single half-open white garden rose, its petals forming a soft natural spiral, natural window light from the left, resting on plain cream cotton paper, quiet contemplative mood, pearl and pale blue tones, shallow depth of field, editorial still life. No text, no logo, no symbols."
+    },
+    {
+     "titulo": "r1-botao-rosa-cima (1:1)",
+     "img": "img/4abfe1c8e2df.jpg",
+     "estado": "aprovado",
+     "texto": "Prompt aprovado, Nano Banana Pro Unlimited no Higgsfield: Macro photograph from directly above of a pale pink rose bud just opening, tight spiral of petals at the center, soft daylight from the side, pale blue linen background, calm and delicate, film grain. No text, no logo, no symbols."
+    },
+    {
+     "titulo": "r1-petala-macro (4:5)",
+     "img": "img/d015150cfff5.jpg",
+     "estado": "aprovado",
+     "texto": "Prompt aprovado, Nano Banana Pro Unlimited no Higgsfield: Extreme macro of a single translucent blush pink rose petal held against soft daylight, visible veins, creamy highlights, very soft focus at the edges, airy and quiet. No text, no logo, no symbols."
+    },
+    {
+     "titulo": "r1-papel-algodao (3:2)",
+     "img": "img/e7d0d8318c86.jpg",
+     "estado": "aprovado",
+     "texto": "Prompt aprovado, Nano Banana Pro Unlimited no Higgsfield: Plain cream cotton paper sheet photographed with low raking light from the upper left, subtle fibers and gentle shadow gradient, completely empty surface, minimal still life. No text, no logo, no symbols, no objects."
+    },
+    {
+     "titulo": "r2-papel-perolado (1:1)",
+     "img": "img/585d9358a213.jpg",
+     "estado": "aprovado",
+     "texto": "Prompt aprovado, Nano Banana Pro Unlimited no Higgsfield: Close-up of pearlescent ivory paper with a faint pearl sheen under soft diffused light, smooth and empty, very subtle texture. No text, no logo, no symbols, no objects."
+    },
+    {
+     "titulo": "r3-cetim-dobra (4:5)",
+     "img": "img/e2fd2add62f9.jpg",
+     "estado": "aprovado",
+     "texto": "Prompt aprovado, Nano Banana Pro Unlimited no Higgsfield: Ivory satin and silk fabric in soft flowing folds, side light from a window, pearl sheen on the highlights, cool pale blue shadows, calm and protective feeling, minimal. No text, no logo, no symbols, no religious objects."
+    },
+    {
+     "titulo": "r3-veu-horizonte (3:2)",
+     "img": "img/ce86eaa82c0d.jpg",
+     "estado": "aprovado",
+     "texto": "Prompt aprovado, Nano Banana Pro Unlimited no Higgsfield: A sheer white veil fabric lifted by a light breeze in the foreground, behind it a calm sea horizon at first light, pale blue sky and soft mist, contemplative and serene, natural photography. No people, no text, no logo, no symbols, no religious objects."
+    },
+    {
+     "titulo": "r3-rosas-cetim (4:5)",
+     "img": "img/fcbef9337c72.jpg",
+     "estado": "aprovado",
+     "texto": "Prompt aprovado, Nano Banana Pro Unlimited no Higgsfield: White garden roses with a single pale pink rose lying on ivory satin, soft natural light, a few loose petals, quiet and elegant, muted pearl palette. No text, no logo, no symbols, no religious objects, no candles."
+    },
+    {
+     "titulo": "r3-pena-branca (1:1)",
+     "img": "img/d5bd8736c359.jpg",
+     "estado": "aprovado",
+     "texto": "Prompt aprovado, Nano Banana Pro Unlimited no Higgsfield: A single small white feather resting on ivory silk, soft daylight from the side, gentle shadow, calm and light, minimal still life. No text, no logo, no symbols, no religious objects."
+    },
+    {
+     "titulo": "mood-horizonte (3:2)",
+     "img": "img/13b57e7108e0.jpg",
+     "estado": "aprovado",
+     "texto": "Prompt aprovado, Nano Banana Pro Unlimited no Higgsfield: Calm sea horizon at dawn, flat water, soft mist, pale blue and pearl tones, a thin band of warm light at the horizon, long exposure, contemplative and reflective. No people, no text, no logo, no symbols."
+    }
+   ]
+  },
+  {
+   "fase": "Expressões",
+   "nome": "A marca como sistema",
+   "objetivo": "Avatar, padrão por repetição, papel, post e a submarca Alma Infinita.",
+   "cards": [
+    {
+     "titulo": "Avatar e destaques",
+     "estado": "falta"
+    },
+    {
+     "titulo": "Padrão: o traço que se repete",
+     "estado": "falta"
+    },
+    {
+     "titulo": "Alma Infinita, por Luciana Rosah",
+     "estado": "falta"
+    }
+   ]
+  }
+ ]
+}
