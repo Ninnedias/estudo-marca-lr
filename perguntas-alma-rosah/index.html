@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oito perguntas antes de fechar a sua marca</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --perola: #F8F5EF; --branco: #FFFFFF; --azul: #19324B; --mudo: #4A5B6E; --borda: #5A6E83;
+  --ouro: #C5A46D; --ouro-esc: #816536; --celeste: #DCE8F3;
+  --serif: 'Tinos', 'Liberation Serif', Georgia, 'Times New Roman', serif;
+  --sans: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 64px; }
+body { margin: 0; background: var(--perola); color: var(--azul); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+h1, h2 { font-family: var(--serif); font-weight: 400; text-wrap: balance; margin: 0; }
+p { margin: 0; text-wrap: pretty; }
+button, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--ouro-esc); outline-offset: 2px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+.bar { position: sticky; top: 0; z-index: 5; background: var(--perola); border-bottom: 1px solid var(--ouro); }
+.bar .wrap { display: flex; align-items: center; height: 48px; font-size: 15px; font-weight: 700; }
+.track { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; }
+.track i { display: block; height: 100%; width: 0; background: var(--azul); transition: width .3s ease; }
+@media (prefers-reduced-motion: reduce) { .track i { transition: none; } }
+
+.intro { padding: 40px 0 36px; }
+.intro svg { width: 104px; height: auto; display: block; margin-bottom: 30px; }
+.intro h1 { font-size: clamp(38px, 10vw, 54px); line-height: 1.06; letter-spacing: -.01em; max-width: 12em; }
+.lead { margin-top: 20px; font-size: 19px; max-width: 30em; }
+.alt { margin-top: 12px; font-size: 16px; color: var(--mudo); max-width: 30em; }
+.store { margin-top: 20px; font-size: 15px; color: var(--mudo); max-width: 34em; }
+
+.q { position: relative; padding: 34px 0 40px; border-top: 1px solid var(--ouro); }
+.num-row { display: flex; align-items: baseline; gap: 14px; }
+.num { font-family: var(--serif); font-size: 64px; line-height: 1; color: var(--ouro-esc); }
+.q[data-done="1"] .num { color: var(--azul); }
+.done { font-size: 16px; font-weight: 700; }
+.done::before { content: "\2713\00a0"; }
+.q h2 { margin-top: 14px; font-size: clamp(26px, 6.6vw, 32px); line-height: 1.22; max-width: 22em; }
+.help { margin-top: 10px; font-size: 16px; color: var(--mudo); max-width: 32em; }
+.plain h2 { margin-top: 0; }
+@media (min-width: 760px) {
+  .q.numbered { padding-left: 104px; }
+  .q.numbered .num-row { position: absolute; left: 0; top: 34px; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .q.numbered h2 { margin-top: 4px; }
+}
+
+.opts { display: grid; gap: 10px; margin-top: 22px; max-width: 30em; }
+.opt { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 54px; padding: 10px 16px; border: 1px solid var(--borda); border-radius: 4px; background: var(--branco); text-align: left; cursor: pointer; font-size: 17px; }
+.opt:hover { border-color: var(--azul); }
+.mark { flex: none; width: 22px; height: 22px; border: 1.5px solid var(--azul); border-radius: 50%; background: var(--branco); position: relative; }
+.opts.multi .mark { border-radius: 4px; }
+.opt[aria-pressed="true"] { background: var(--celeste); border-color: var(--azul); box-shadow: inset 0 0 0 1px var(--azul); font-weight: 700; }
+.opt[aria-pressed="true"] .mark { background: var(--azul); box-shadow: inset 0 0 0 4px var(--celeste); }
+.opts.multi .opt[aria-pressed="true"] .mark { box-shadow: none; }
+.opts.multi .opt[aria-pressed="true"] .mark::after { content: ""; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px; border: solid var(--perola); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+
+.field { margin-top: 22px; max-width: 34em; }
+.field label { display: block; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+textarea { display: block; width: 100%; min-height: 120px; padding: 14px 16px; border: 1px solid var(--borda); border-radius: 4px; background: var(--branco); resize: vertical; line-height: 1.55; }
+textarea::placeholder { color: var(--mudo); opacity: 1; }
+textarea:focus { border-color: var(--azul); box-shadow: inset 0 0 0 1px var(--azul); }
+
+details { margin-top: 12px; max-width: 34em; }
+summary { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; font-weight: 700; list-style: none; text-decoration: underline; text-decoration-color: var(--ouro); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 22px; line-height: 1; text-decoration: none; }
+details[open] summary::after { content: "\2212"; }
+.more { margin-top: 8px; padding: 4px 0 4px 18px; border-left: 2px solid var(--ouro); font-size: 16.5px; }
+.more p + p, .more p + ul, .more ul + p { margin-top: 12px; }
+.more ul { margin: 0; padding-left: 20px; }
+.more li + li { margin-top: 6px; }
+
+.read p { max-width: 34em; font-size: 18px; line-height: 1.65; }
+.read h2 { margin-bottom: 18px; font-size: clamp(30px, 8vw, 38px); }
+.read p + p { margin-top: 14px; }
+
+.final { padding: 40px 0 24px; border-top: 1px solid var(--ouro); }
+.final button { min-height: 54px; padding: 0 28px; border: 0; border-radius: 4px; background: var(--azul); color: var(--perola); font-weight: 700; font-size: 17px; cursor: pointer; }
+.final button:hover { background: #0F2133; }
+.final .row { display: flex; flex-wrap: wrap; gap: 12px; }
+.final .row button { min-width: 240px; }
+.final button.sec { background: var(--branco); color: var(--azul); border: 1px solid var(--azul); }
+.final button.sec:hover { background: var(--celeste); }
+.final p { margin-top: 14px; font-size: 15px; color: var(--mudo); max-width: 32em; }
+.final textarea { margin-top: 14px; }
+.foot { padding: 8px 0 44px; font-size: 14px; color: var(--mudo); }
+[hidden] { display: none !important; }
+.field.fim{margin-top:14px}
+.send-msg{margin-top:14px;font-size:15px;color:var(--mudo);max-width:32em}
+</style>
+</head>
+<body>
+
+<div class="bar" aria-live="polite">
+  <div class="wrap"><span id="m-text">0 de 8 respondidas</span></div>
+  <div class="track"><i id="m-bar"></i></div>
+</div>
+
+<main class="wrap">
+  <header class="intro">
+    <h1>Oito perguntas antes de fechar a sua marca</h1>
+    <p class="lead">Lu, quase tudo aqui é tocar numa opção. Responde do jeito que vier, no seu tempo. Pode pular o que quiser.</p>
+    <p class="alt">Prefere mandar áudio? Manda no WhatsApp, como sempre. A gente junta tudo.</p>
+    <p class="store">O que você marcar fica guardado neste celular.</p>
+  </header>
+
+  <div id="cards"></div>
+
+  <div class="final">
+    <div class="row">
+      <button type="button" id="send-btn" hidden>Enviar minhas respostas</button>
+      <button type="button" id="wa-btn">Enviar pelo WhatsApp</button>
+      <button type="button" class="sec" id="copy-btn">Copiar minhas respostas</button>
+    </div>
+    <p id="copy-msg">Pode enviar quantas vezes quiser. Vale sempre a última que chegar.</p>
+    <textarea id="copy-out" rows="8" hidden readonly aria-label="Suas respostas, prontas para copiar"></textarea>
+  </div>
+  <div class="foot">Mushyland</div>
+</main>
+
+<script>
+var DIRETO = { url: 'https://yxoahvdrnvlssxrnagbp.supabase.co/rest/v1/respostas_clientes', key: 'sb_publishable_j-tn792gs_UOY1FWEPLbUg_5_xi6JSj' };
+var PAGINA = 'perguntas-alma-rosah-2026-12-13';
+var Q = [
+  { id: 'q01', n: 1, t: 'O nome do projeto: qual parece mais seu?', help: 'Alma Infinita é o nome que você tem usado. Alma Rosah é uma ideia nossa, para ficar mais perto do seu nome.', ch: ['Alma Infinita', 'Alma Rosah', 'Os dois, para coisas diferentes', 'Outro nome'], lab: 'Se pensou em outro nome, escreve aqui.', ph: 'O nome, ou o porquê da escolha.' },
+  { id: 'q02', n: 2, t: 'Você tem formação em Access Bars?', help: 'Pensamos nele como um primeiro atendimento dentro do projeto. Perguntamos para falar dele do jeito certo, ou deixar para depois.', ch: ['Sim, tenho', 'Estou fazendo', 'Não tenho', 'Não tenho, mas quero um dia', 'Prefiro falar disso depois'], lab: 'Se tem, conta como foi e com quem fez.', ph: 'Do jeito que lembrar.' },
+  { id: 'q03', n: 3, t: 'Cursos e encontros: onde você está hoje?', help: 'Na cafeteria você disse que não queria lançar cursos. Nas respostas escritas, cursos e eventos aparecem como possibilidade.', ch: ['Por enquanto, nada disso', 'Só encontros pequenos, sem curso', 'Cursos ou eventos, mais para a frente', 'Ainda não sei'], lab: 'Quer explicar?', ph: 'Pode ser uma linha só.' },
+  { id: 'q04', n: 4, t: 'Quais destas frases soam como você?', help: 'Marca quantas quiser.', multi: true, ch: ['A vida também pode ser leve.', 'A vida não precisa ser perfeita para ser bonita.', 'Que nossas palavras sejam conforto e nossa presença seja leveza.', 'Floresço onde a alma desperta.', 'Força é saber o que deixar no chão.', 'Quando o dia pesar, vamos buscar uma lembrança boa que já vivemos.', 'E se hoje você deixasse um peso no chão por dez minutos?', 'Em quadra, a gente só pensa no jogo. Essa presença acompanha o resto do dia.', 'Nenhuma delas'], lab: 'Alguma você diria de outro jeito? Escreve como diria.', ph: 'Uma frase por linha.' },
+  { id: 'q05', n: 5, t: '“Floresço onde a alma desperta” está no seu documento. Quem assina essa frase?', ch: ['Eu, Luciana, como frase minha', 'A marca, como a assinatura dela', 'As duas', 'Essa frase não é minha'], lab: 'Quer comentar?', ph: 'Se quiser, conta de onde veio a frase.' },
+  { id: 'q06', n: 6, t: 'Aquela colega que passou no concurso e veio correndo te agradecer: essa história pode aparecer um dia no seu Instagram?', ch: ['Pode, sem o nome dela', 'Pode, com o primeiro nome, se ela aceitar', 'Prefiro não contar', 'Ainda não sei'], lab: 'Tem outra história que você gostaria de contar?', ph: 'Pode ser só o começo.' },
+  { id: 'q07', n: 7, t: 'No Instagram, onde o projeto vai ficar?', help: 'Na cafeteria você falou em usar o seu perfil. Queremos confirmar.', ch: ['No meu perfil, o @luurosah', 'Num perfil só dele', 'Ainda não decidi'], lab: 'Quer comentar?', ph: 'Se ainda tem dúvida, conta qual.' },
+  { id: 'q08', n: 8, t: 'No dia em que tudo atrasa, o que você faz primeiro?', help: 'Pode ser um gesto pequeno. Vale o que acontece de verdade.', ph: 'Escreve ou dita pelo microfone do teclado.' }
+];
+var FIM = { id: 'fim', t: 'Quer nos contar mais alguma coisa?', lab: 'Escreve ou cola o que quiser.', ph: 'Um pensamento ou uma dúvida.' };
+
+var LS = 'luciana-rosah-perguntas-v2';
+var answers = {};
+try { answers = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { answers = {}; }
+
+function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function has(id) { var a = answers[id]; return !!(a && (((a.texto || '').trim()) || (a.escolhas && a.escolhas.length))); }
+function cur(id) { if (!answers[id]) answers[id] = { escolhas: [], texto: '' }; if (!answers[id].escolhas) answers[id].escolhas = []; return answers[id]; }
+function field(item, parent, labText) {
+  var f = el('div', 'field'), ta = el('textarea'); ta.id = 't-' + item.id; ta.placeholder = item.ph || ''; ta.rows = 3;
+  if (labText) { var lb = el('label', null, labText); lb.htmlFor = ta.id; f.append(lb); } else ta.setAttribute('aria-labelledby', 'h-' + item.id);
+  ta.addEventListener('input', function () { cur(item.id).texto = ta.value; commit(item.id); });
+  f.append(ta); parent.append(f);
+}
+function pick(item, o) {
+  var a = cur(item.id), i = a.escolhas.indexOf(o);
+  if (item.multi) { if (i >= 0) a.escolhas.splice(i, 1); else a.escolhas.push(o); }
+  else a.escolhas = i >= 0 ? [] : [o];
+  commit(item.id);
+}
+function build() {
+  var box = document.getElementById('cards');
+  Q.forEach(function (item) {
+    var s = el('section', 'q numbered'); s.id = item.id;
+    var nr = el('div', 'num-row'), dn = el('span', 'done', 'Respondida'); dn.hidden = true; nr.append(el('span', 'num', String(item.n)), dn);
+    var h = el('h2', null, item.t); h.id = 'h-' + item.id; s.append(nr, h);
+    if (item.help) s.append(el('p', 'help', item.help));
+    if (item.ch) {
+      var g = el('div', 'opts' + (item.multi ? ' multi' : '')); g.setAttribute('role', 'group'); g.setAttribute('aria-labelledby', 'h-' + item.id);
+      item.ch.forEach(function (o) {
+        var b = el('button', 'opt'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+        b.append(el('span', 'mark'), el('span', 'lbl', o));
+        b.addEventListener('click', function () { pick(item, o); }); g.append(b);
+      });
+      s.append(g);
+    }
+    field(item, s, item.lab);
+    box.append(s);
+  });
+  var f = el('section', 'q plain'); f.id = FIM.id; var fh = el('h2', null, FIM.t); fh.id = 'h-fim'; f.append(fh); field(FIM, f, FIM.lab); box.append(f);
+}
+function render() {
+  var done = 0;
+  Q.forEach(function (item) {
+    var s = document.getElementById(item.id), ok = has(item.id), a = answers[item.id] || { escolhas: [] };
+    if (ok) done++;
+    s.dataset.done = ok ? '1' : '0';
+    s.querySelector('.done').hidden = !ok;
+    s.querySelectorAll('.opt').forEach(function (b) { b.setAttribute('aria-pressed', String(a.escolhas.indexOf(b.querySelector('.lbl').textContent) >= 0)); });
+  });
+  Q.concat([FIM]).forEach(function (item) {
+    var ta = document.getElementById('t-' + item.id), a = answers[item.id];
+    if (ta && a && document.activeElement !== ta && ta.value !== (a.texto || '')) ta.value = a.texto || '';
+  });
+  document.getElementById('m-text').textContent = done === Q.length ? 'Tudo respondido. Obrigada!' : done + ' de ' + Q.length + ' respondidas';
+  document.getElementById('m-bar').style.width = (100 * done / Q.length) + '%';
+}
+function persistLocal() { try { localStorage.setItem(LS, JSON.stringify(answers)); } catch (e) {} }
+function commit(id) { answers[id].em = new Date().toISOString(); persistLocal(); render(); }
+
+function summaryText() {
+  var out = ['Perguntas para fechar a sua marca: respostas da Luciana', ''];
+  Q.forEach(function (item) {
+    var a = answers[item.id]; if (!has(item.id)) return;
+    out.push(item.n + '. ' + item.t);
+    if (a.escolhas && a.escolhas.length) out.push('   ' + a.escolhas.join(' | '));
+    if ((a.texto || '').trim()) out.push('   ' + a.texto.trim());
+  });
+  var a = answers[FIM.id]; if (a && (a.texto || '').trim()) { out.push(FIM.t); out.push('   ' + a.texto.trim()); }
+  return out.join('\n');
+}
+function anyAnswer() { return Q.concat([FIM]).some(function (i) { return has(i.id); }); }
+
+document.getElementById('copy-btn').addEventListener('click', function () {
+  var txt = summaryText(), out = document.getElementById('copy-out'), msg = document.getElementById('copy-msg');
+  out.value = txt;
+  var fallback = function () { out.hidden = false; out.focus(); out.select(); msg.textContent = 'O texto abaixo já está selecionado. É só copiar e colar no WhatsApp.'; };
+  try { navigator.clipboard.writeText(txt).then(function () { msg.textContent = 'Copiado. Agora é só colar no WhatsApp.'; }, fallback); } catch (e) { fallback(); }
+});
+document.getElementById('wa-btn').addEventListener('click', function () {
+  var msg = document.getElementById('copy-msg');
+  if (!anyAnswer()) { msg.textContent = 'Ainda não tem resposta aqui. Quando marcar uma opção, o envio funciona.'; return; }
+  window.open('https://wa.me/?text=' + encodeURIComponent(summaryText()), '_blank', 'noopener');
+});
+if (DIRETO.url && DIRETO.key) {
+  var sb = document.getElementById('send-btn'); sb.hidden = false;
+  sb.addEventListener('click', function () {
+    var msg = document.getElementById('copy-msg');
+    if (!anyAnswer()) { msg.textContent = 'Ainda não tem resposta aqui. Quando marcar uma opção, o envio funciona.'; return; }
+    sb.disabled = true; msg.textContent = 'Enviando...';
+    fetch(DIRETO.url, { method: 'POST', headers: { apikey: DIRETO.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ pagina: PAGINA, respostas: answers, texto: summaryText() }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); msg.textContent = 'Enviado. Obrigada, Lu! Se lembrar de algo, é só voltar e enviar de novo.'; })
+      .catch(function () { msg.textContent = 'Não deu para enviar agora, mas nada se perdeu. Dá para mandar pelo botão do WhatsApp.'; })
+      .then(function () { sb.disabled = false; });
+  });
+}
+build(); render();
+</script>
+</body>
+</html>
